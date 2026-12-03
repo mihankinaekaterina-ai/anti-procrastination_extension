@@ -46,10 +46,6 @@ function getRandomIndex(items) {
   return Math.floor(Math.random() * items.length);
 }
 
-function normalizeOutput(value) {
-  return String(value ?? "").replace(/\r/g, "").trim();
-}
-
 async function loadTaskBank() {
   const response = await fetch(chrome.runtime.getURL("task-bank.json"));
   if (!response.ok) throw new Error("Не удалось загрузить банк заданий.");
@@ -278,10 +274,15 @@ async function checkCodeAnswer() {
     feedback.textContent = result?.error || "Не удалось выполнить код. Проверьте синтаксис.";
     return false;
   }
-  const actual = normalizeOutput((result.output || []).join("\n"));
-  const expected = normalizeOutput(selectedTask.expectedOutput);
-  if (actual !== expected) {
-    feedback.textContent = `Программа выполнилась, но результат не совпал с ожидаемым. Получено: ${actual || "пустой вывод"}. Попробуйте ещё раз.`;
+  const actual = TaskCodeValidation.normalizeOutput((result.output || []).join("\n"));
+  const expectedOutputs = TaskCodeValidation.getExpectedOutputs(selectedTask);
+  if (expectedOutputs.length === 0) {
+    feedback.textContent = "Для этого задания не задан ожидаемый результат. Сообщите разработчикам.";
+    return false;
+  }
+  if (!TaskCodeValidation.matchesExpectedOutput(actual, expectedOutputs)) {
+    const expectedText = expectedOutputs.map((value) => value || "пустой вывод").join(" или ");
+    feedback.textContent = `Программа выполнилась, но результат не совпал с ожидаемым. Ожидалось: ${expectedText}. Получено: ${actual || "пустой вывод"}. Попробуйте ещё раз.`;
     return false;
   }
   feedback.textContent = `Код выполнен. Получен ожидаемый результат: ${actual}`;
