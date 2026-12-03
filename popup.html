@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Таймер прокрастинации</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <div class="logo">⏳</div>
+      <div>
+        <h1>Анти-пожиратель времени</h1>
+        <p>Сначала дело — потом отдых</p>
+      </div>
+    </header>
+
+    <section class="status-card">
+      <span class="eyebrow">СОСТОЯНИЕ</span>
+      <strong id="statusText">Загрузка...</strong>
+      <span id="statusHint" class="muted">Проверяем таймер</span>
+      <button id="endRest" class="secondary-button" hidden>Завершить отдых досрочно</button>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <strong id="tasksDone">0</strong>
+        <span>заданий выполнено</span>
+      </div>
+      <div class="stat-card">
+        <strong id="minutesEarned">0</strong>
+        <span>минут отдыха получено</span>
+      </div>
+    </section>
+
+    <section class="analytics-card">
+      <div class="analytics-heading">
+        <h2>Продуктивность за 7 дней</h2>
+        <strong><span id="streakCount">0</span> 🔥</strong>
+      </div>
+      <p class="muted small">Серия дней с выполненными заданиями</p>
+      <div class="chart-legend">
+        <span><i class="legend-task"></i>Задания</span>
+        <span><i class="legend-rest"></i>Минуты отдыха</span>
+      </div>
+      <div id="productivityChart" class="productivity-chart" aria-label="График заданий и минут отдыха за последние семь дней"></div>
+      <p id="chartEmpty" class="muted small">Данные появятся после выполнения заданий.</p>
+    </section>
+
+    <section class="site-settings">
+      <h2>Сайты для блокировки</h2>
+      <p class="muted small">Введите домен или ссылку, например vk.com. Chrome запросит разрешение на добавленный сайт.</p>
+      <form id="domainForm" class="domain-form">
+        <input id="domainInput" type="text" placeholder="youtube.com или https://vk.com" autocomplete="url" spellcheck="false" aria-label="Домен сайта">
+        <button id="addDomain" type="submit" class="add-button">Добавить</button>
+      </form>
+      <p id="domainMessage" class="message" aria-live="polite"></p>
+      <ul id="domainList" class="domain-list"></ul>
+    </section>
+
+    <section class="settings">
+      <h2>Какие задания предлагать?</h2>
+      <label class="option">
+        <input type="checkbox" id="taskRead">
+        <span><b>Прочитать документацию</b><small>Минимальное время чтения и контрольный вопрос</small></span>
+      </label>
+      <label class="option">
+        <input type="checkbox" id="taskSolve">
+        <span><b>Решить небольшую задачу</b><small>Вопросы по JavaScript, Python и C</small></span>
+      </label>
+      <label class="option">
+        <input type="checkbox" id="taskCode">
+        <span><b>Написать строку кода</b><small>Проверка результата выполнения в sandbox</small></span>
+      </label>
+
+      <label class="duration-label" for="difficultyLevel">Уровень сложности заданий</label>
+      <select id="difficultyLevel">
+        <option value="easy">Простые</option>
+        <option value="medium">Средние</option>
+        <option value="hard">Сложные</option>
+      </select>
+
+      <label class="duration-label" for="rewardMinutes">Сколько минут отдыха давать?</label>
+      <select id="rewardMinutes">
+        <option value="5">5 минут</option>
+        <option value="10">10 минут</option>
+        <option value="15">15 минут</option>
+        <option value="30">30 минут</option>
+      </select>
+
+      <p id="saveMessage" class="message" aria-live="polite"></p>
+      <button id="saveSettings" class="primary-button">Сохранить настройки</button>
+    </section>
+
+    <footer>
+      Данные хранятся локально. Время блокировки контролируется через chrome.alarms.
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

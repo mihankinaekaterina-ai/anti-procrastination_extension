@@ -1,0 +1,650 @@
+{
+  "read": {
+    "type": "ПРОЧИТАТЬ ДОКУМЕНТАЦИЮ",
+    "levels": {
+      "easy": [
+        {
+          "language": "JavaScript",
+          "title": "Вывод текста в консоль: console.log()",
+          "description": "Прочитайте материал о console.log(). Найдите, куда выводится сообщение, переданное этой функции.",
+          "link": "https://developer.mozilla.org/ru/docs/Web/API/console/log",
+          "linkText": "Открыть документацию MDN: console.log() ↗",
+          "question": "Для чего обычно используют console.log() в JavaScript?",
+          "answers": [
+            "Для вывода значения в консоль",
+            "Для создания HTML-страницы",
+            "Для запуска браузера"
+          ],
+          "correct": "Для вывода значения в консоль",
+          "readSeconds": 30
+        },
+        {
+          "language": "JavaScript",
+          "title": "Переменные: let",
+          "description": "Прочитайте описание let. Обратите внимание на область видимости переменной, объявленной внутри блока кода.",
+          "link": "https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Statements/let",
+          "linkText": "Открыть документацию MDN: let ↗",
+          "question": "Где доступна переменная let, объявленная внутри фигурных скобок?",
+          "answers": [
+            "Внутри этого блока кода",
+            "Во всех файлах компьютера",
+            "Только в HTML-разметке"
+          ],
+          "correct": "Внутри этого блока кода",
+          "readSeconds": 30
+        },
+        {
+          "language": "Python",
+          "title": "Вывод данных: print()",
+          "description": "Прочитайте описание встроенной функции print(). Посмотрите, что она делает со значениями, переданными ей в качестве аргументов.",
+          "link": "https://docs.python.org/3/library/functions.html#print",
+          "linkText": "Открыть документацию Python: print() ↗",
+          "question": "Для чего используется функция print() в Python?",
+          "answers": [
+            "Для вывода данных",
+            "Для объявления класса",
+            "Для удаления файла"
+          ],
+          "correct": "Для вывода данных",
+          "readSeconds": 30
+        },
+        {
+          "language": "Python",
+          "title": "Переменные и присваивание в Python",
+          "description": "Прочитайте раздел о числах и простых выражениях. Обратите внимание, каким знаком присваивается значение переменной.",
+          "link": "https://docs.python.org/3/tutorial/introduction.html#using-python-as-a-calculator",
+          "linkText": "Открыть руководство Python: переменные и выражения ↗",
+          "question": "Какой оператор используется для присваивания значения переменной в Python?",
+          "answers": [
+            "=",
+            "==",
+            ":="
+          ],
+          "correct": "=",
+          "readSeconds": 35
+        },
+        {
+          "language": "C",
+          "title": "Целочисленный тип int",
+          "description": "Прочитайте описание целочисленных арифметических типов C. Найдите, для каких значений предназначен тип int.",
+          "link": "https://en.cppreference.com/w/c/language/arithmetic_types",
+          "linkText": "Открыть справочник C: арифметические типы ↗",
+          "question": "Какие значения обычно хранят в переменной типа int?",
+          "answers": [
+            "Целые числа",
+            "Только текст",
+            "Изображения"
+          ],
+          "correct": "Целые числа",
+          "readSeconds": 35
+        }
+      ],
+      "medium": [
+        {
+          "language": "JavaScript",
+          "title": "Массивы: свойство length",
+          "description": "Прочитайте описание свойства length у массивов. Обратите внимание, что оно показывает количество позиций массива.",
+          "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/length",
+          "linkText": "Открыть документацию MDN: Array.length ↗",
+          "question": "Что показывает свойство length у обычного плотного массива [4, 7, 9]?",
+          "answers": [
+            "Количество элементов — 3",
+            "Сумму элементов — 20",
+            "Последний индекс — 3"
+          ],
+          "correct": "Количество элементов — 3",
+          "readSeconds": 35
+        },
+        {
+          "language": "JavaScript",
+          "title": "Функции в JavaScript",
+          "description": "Прочитайте вводный материал о функциях. Обратите внимание, зачем функциям дают имя и как вызывают функцию.",
+          "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+          "linkText": "Открыть руководство MDN: функции ↗",
+          "question": "Что обычно происходит при вызове функции по её имени с круглыми скобками?",
+          "answers": [
+            "Выполняется код функции",
+            "Удаляется функция",
+            "Создаётся новая вкладка браузера"
+          ],
+          "correct": "Выполняется код функции",
+          "readSeconds": 35
+        },
+        {
+          "language": "Python",
+          "title": "Условный оператор if",
+          "description": "Прочитайте раздел об операторе if. Обратите внимание, когда выполняется блок кода с отступом после условия.",
+          "link": "https://docs.python.org/3/tutorial/controlflow.html#if-statements",
+          "linkText": "Открыть руководство Python: if ↗",
+          "question": "Когда выполняется блок кода внутри if?",
+          "answers": [
+            "Когда условие истинно",
+            "Всегда, независимо от условия",
+            "Только при завершении программы"
+          ],
+          "correct": "Когда условие истинно",
+          "readSeconds": 40
+        },
+        {
+          "language": "Python",
+          "title": "Методы списков: append()",
+          "description": "Прочитайте раздел о методах списков Python. Найдите, куда метод append() помещает новый элемент.",
+          "link": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
+          "linkText": "Открыть руководство Python: методы списков ↗",
+          "question": "Куда метод append() добавляет новый элемент списка?",
+          "answers": [
+            "В конец списка",
+            "В начало списка",
+            "В отдельный список"
+          ],
+          "correct": "В конец списка",
+          "readSeconds": 40
+        },
+        {
+          "language": "C",
+          "title": "Цикл for в языке C",
+          "description": "Прочитайте описание цикла for. Посмотрите, какие три выражения обычно задают начальное значение, условие и шаг цикла.",
+          "link": "https://en.cppreference.com/w/c/language/for",
+          "linkText": "Открыть справочник C: цикл for ↗",
+          "question": "Сколько основных выражений разделяется точками с запятой в заголовке классического for?",
+          "answers": [
+            "Три",
+            "Одно",
+            "Пять"
+          ],
+          "correct": "Три",
+          "readSeconds": 40
+        }
+      ],
+      "hard": [
+        {
+          "language": "JavaScript",
+          "title": "Стрелочные функции",
+          "description": "Прочитайте материал о стрелочных функциях. Обратите внимание на символ => и краткую форму записи функции.",
+          "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions",
+          "linkText": "Открыть документацию MDN: стрелочные функции ↗",
+          "question": "Какой символ используется в записи стрелочной функции JavaScript?",
+          "answers": [
+            "=>",
+            "->",
+            "::"
+          ],
+          "correct": "=>",
+          "readSeconds": 40
+        },
+        {
+          "language": "JavaScript",
+          "title": "Условный (тернарный) оператор",
+          "description": "Прочитайте материал об условном операторе. Разберитесь, как он выбирает одно из двух выражений в зависимости от условия.",
+          "link": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator",
+          "linkText": "Открыть документацию MDN: условный оператор ↗",
+          "question": "Сколько вариантов результата выбирает тернарный оператор при обычной записи condition ? A : B?",
+          "answers": [
+            "Два",
+            "Один",
+            "Три"
+          ],
+          "correct": "Два",
+          "readSeconds": 40
+        },
+        {
+          "language": "Python",
+          "title": "Генераторы списков",
+          "description": "Прочитайте раздел о генераторах списков (list comprehensions). Обратите внимание, как из элементов последовательности создаётся новый список.",
+          "link": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions",
+          "linkText": "Открыть руководство Python: генераторы списков ↗",
+          "question": "Что создаёт выражение [x * 2 for x in numbers]?",
+          "answers": [
+            "Новый список с удвоенными элементами",
+            "Словарь с ключами",
+            "Строку из имён переменных"
+          ],
+          "correct": "Новый список с удвоенными элементами",
+          "readSeconds": 45
+        },
+        {
+          "language": "Python",
+          "title": "Словари и пары ключ—значение",
+          "description": "Прочитайте раздел о словарях. Найдите, как данные организованы внутри словаря и по чему получают значение.",
+          "link": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
+          "linkText": "Открыть руководство Python: словари ↗",
+          "question": "Как организованы данные в словаре Python?",
+          "answers": [
+            "В виде пар ключ—значение",
+            "Только в виде отдельных чисел",
+            "Только как упорядоченные символы строки"
+          ],
+          "correct": "В виде пар ключ—значение",
+          "readSeconds": 45
+        },
+        {
+          "language": "C",
+          "title": "Указатели в языке C",
+          "description": "Прочитайте вводный материал об указателях. Обратите внимание, что хранится в переменной-указателе.",
+          "link": "https://en.cppreference.com/w/c/language/pointer",
+          "linkText": "Открыть справочник C: указатели ↗",
+          "question": "Что хранит указатель на объект в языке C?",
+          "answers": [
+            "Адрес объекта в памяти",
+            "Копию всего исходного файла",
+            "Только размер экрана"
+          ],
+          "correct": "Адрес объекта в памяти",
+          "readSeconds": 45
+        }
+      ]
+    }
+  },
+  "solve": {
+    "type": "РЕШИТЬ НЕБОЛЬШУЮ ЗАДАЧУ",
+    "levels": {
+      "easy": [
+        {
+          "language": "JavaScript",
+          "title": "Сложение чисел",
+          "description": "Посмотрите на выражение и определите, какое значение будет выведено.",
+          "code": "console.log(4 + 3);",
+          "question": "Что выведет программа?",
+          "answers": [
+            "7",
+            "12",
+            "1"
+          ],
+          "correct": "7"
+        },
+        {
+          "language": "Python",
+          "title": "Умножение",
+          "description": "Вычислите результат умножения двух чисел.",
+          "code": "print(2 * 5)",
+          "question": "Что появится на экране?",
+          "answers": [
+            "10",
+            "7",
+            "25"
+          ],
+          "correct": "10"
+        },
+        {
+          "language": "C",
+          "title": "Целочисленное деление",
+          "description": "В C при делении двух целых чисел дробная часть результата отбрасывается.",
+          "code": "printf(\"%d\", 9 / 2);",
+          "question": "Какое целое число будет выведено?",
+          "answers": [
+            "4",
+            "4.5",
+            "5"
+          ],
+          "correct": "4"
+        },
+        {
+          "language": "JavaScript",
+          "title": "Количество элементов массива",
+          "description": "Свойство length возвращает количество элементов обычного массива.",
+          "code": "const nums = [2, 4];\nconsole.log(nums.length);",
+          "question": "Что будет выведено?",
+          "answers": [
+            "2",
+            "4",
+            "6"
+          ],
+          "correct": "2"
+        },
+        {
+          "language": "Python",
+          "title": "Длина строки",
+          "description": "Функция len() возвращает количество символов в строке.",
+          "code": "print(len(\"cat\"))",
+          "question": "Какой результат будет выведен?",
+          "answers": [
+            "3",
+            "2",
+            "cat"
+          ],
+          "correct": "3"
+        }
+      ],
+      "medium": [
+        {
+          "language": "JavaScript",
+          "title": "Изменение значения переменной",
+          "description": "Оператор *= умножает текущее значение переменной на число справа.",
+          "code": "let x = 5;\nx *= 2;\nconsole.log(x);",
+          "question": "Какое значение будет выведено?",
+          "answers": [
+            "10",
+            "7",
+            "52"
+          ],
+          "correct": "10"
+        },
+        {
+          "language": "Python",
+          "title": "Работа цикла range()",
+          "description": "Функция range(3) создаёт последовательность чисел от 0 до 2. Определите все строки вывода.",
+          "code": "for i in range(3):\n    print(i)",
+          "question": "Что выведет программа?",
+          "answers": [
+            "0, затем 1, затем 2",
+            "1, затем 2, затем 3",
+            "Только число 3"
+          ],
+          "correct": "0, затем 1, затем 2"
+        },
+        {
+          "language": "C",
+          "title": "Проверка условия if",
+          "description": "Сравните значение переменной a с числом 5 и определите, какая ветка выполнится.",
+          "code": "int a = 7;\nif (a > 5) printf(\"yes\");\nelse printf(\"no\");",
+          "question": "Какой текст будет выведен?",
+          "answers": [
+            "yes",
+            "no",
+            "Ничего"
+          ],
+          "correct": "yes"
+        },
+        {
+          "language": "JavaScript",
+          "title": "Объединение элементов массива",
+          "description": "Метод join() объединяет элементы массива в строку, используя указанный разделитель.",
+          "code": "console.log([\"a\", \"b\"].join(\"-\"));",
+          "question": "Что будет выведено?",
+          "answers": [
+            "a-b",
+            "ab",
+            "a, b"
+          ],
+          "correct": "a-b"
+        },
+        {
+          "language": "Python",
+          "title": "Индекс элемента списка",
+          "description": "Индексация списка в Python начинается с нуля.",
+          "code": "values = [10, 20, 30]\nprint(values[1])",
+          "question": "Какой элемент будет выведен?",
+          "answers": [
+            "20",
+            "10",
+            "30"
+          ],
+          "correct": "20"
+        }
+      ],
+      "hard": [
+        {
+          "language": "JavaScript",
+          "title": "Преобразование элементов массива методом map()",
+          "description": "Метод map() создаёт новый массив, применяя указанную операцию к каждому элементу.",
+          "code": "console.log([1, 2, 3].map(n => n * 2));",
+          "question": "Какой массив получится?",
+          "answers": [
+            "[2, 4, 6]",
+            "[1, 2, 3]",
+            "[3, 4, 5]"
+          ],
+          "correct": "[2, 4, 6]"
+        },
+        {
+          "language": "Python",
+          "title": "Генератор списка",
+          "description": "Выражение создаёт новый список квадратов чисел от 1 до 3 включительно.",
+          "code": "print([x * x for x in range(1, 4)])",
+          "question": "Какой список будет выведен?",
+          "answers": [
+            "[1, 4, 9]",
+            "[1, 2, 3]",
+            "[2, 4, 6]"
+          ],
+          "correct": "[1, 4, 9]"
+        },
+        {
+          "language": "C",
+          "title": "Изменение значения через указатель",
+          "description": "Указатель p хранит адрес переменной x. Разыменование *p позволяет изменить значение по этому адресу.",
+          "code": "int x = 6;\nint *p = &x;\n*p = 9;\nprintf(\"%d\", x);",
+          "question": "Какое значение будет выведено?",
+          "answers": [
+            "9",
+            "6",
+            "Адрес переменной"
+          ],
+          "correct": "9"
+        },
+        {
+          "language": "Python",
+          "title": "Получение значения из словаря",
+          "description": "В словаре значение получают по соответствующему ключу.",
+          "code": "data = {\"a\": 2, \"b\": 5}\nprint(data[\"b\"])",
+          "question": "Какое значение будет выведено?",
+          "answers": [
+            "5",
+            "2",
+            "b"
+          ],
+          "correct": "5"
+        },
+        {
+          "language": "C",
+          "title": "Подсчёт суммы в цикле",
+          "description": "Цикл перебирает числа от 1 до 3 включительно и прибавляет их к переменной sum.",
+          "code": "int sum = 0;\nfor (int i = 1; i <= 3; i++) {\n    sum += i;\n}\nprintf(\"%d\", sum);",
+          "question": "Какое значение будет выведено после завершения цикла?",
+          "answers": [
+            "6",
+            "3",
+            "123"
+          ],
+          "correct": "6"
+        }
+      ]
+    }
+  },
+  "code": {
+    "type": "НАПИСАТЬ СТРОКУ КОДА",
+    "levels": {
+      "easy": [
+        {
+          "language": "JavaScript",
+          "title": "Выведите приветствие",
+          "description": "Напишите одну строку JavaScript, которая выводит текст «Привет!» в консоль.",
+          "placeholder": "console.log(\"Привет!\");",
+          "hint": "Подсказка: используйте console.log(\"Привет!\");",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "Привет!"
+            }
+          ]
+        },
+        {
+          "language": "Python",
+          "title": "Выведите приветствие на Python",
+          "description": "Напишите одну строку Python, которая выводит текст «Привет!».",
+          "placeholder": "print(\"Привет!\")",
+          "hint": "Подсказка: используйте print(\"Привет!\").",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "Привет!"
+            }
+          ]
+        },
+        {
+          "language": "C",
+          "title": "Выведите приветствие на C",
+          "description": "Напишите одну строку C, которая выводит текст «Привет!» с помощью printf(). Предполагается, что stdio.h уже подключён.",
+          "placeholder": "printf(\"Привет!\");",
+          "hint": "Подсказка: используйте printf(\"Привет!\");",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "Привет!"
+            }
+          ]
+        },
+        {
+          "language": "JavaScript",
+          "title": "Выведите сумму чисел 2 и 3",
+          "description": "Напишите одну строку JavaScript, которая вычисляет и выводит сумму чисел 2 и 3.",
+          "placeholder": "console.log(2 + 3);",
+          "hint": "Подсказка: используйте console.log() и оператор +.",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "5"
+            }
+          ]
+        },
+        {
+          "language": "Python",
+          "title": "Выведите сумму чисел 4 и 1",
+          "description": "Напишите одну строку Python, которая выводит сумму чисел 4 и 1.",
+          "placeholder": "print(4 + 1)",
+          "hint": "Подсказка: используйте print() и оператор +.",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "5"
+            }
+          ]
+        }
+      ],
+      "medium": [
+        {
+          "language": "JavaScript",
+          "title": "Выведите произведение чисел 8 и 2",
+          "description": "Напишите одну строку JavaScript, которая выводит произведение чисел 8 и 2.",
+          "placeholder": "console.log(8 * 2);",
+          "hint": "Подсказка: используйте console.log() и оператор *.",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "16"
+            }
+          ]
+        },
+        {
+          "language": "Python",
+          "title": "Выведите разность чисел 10 и 3",
+          "description": "Напишите одну строку Python, которая выводит результат вычитания 3 из 10.",
+          "placeholder": "print(10 - 3)",
+          "hint": "Подсказка: используйте print() и оператор -.",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "7"
+            }
+          ]
+        },
+        {
+          "language": "C",
+          "title": "Выведите результат деления",
+          "description": "Напишите одну строку C, которая выводит результат целочисленного деления 6 на 2. Предполагается, что stdio.h уже подключён.",
+          "placeholder": "printf(\"%d\", 6 / 2);",
+          "hint": "Подсказка: используйте printf(\"%d\", выражение);",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "3"
+            }
+          ]
+        },
+        {
+          "language": "JavaScript",
+          "title": "Сравните два числа",
+          "description": "Напишите одну строку JavaScript, которая выводит результат проверки: 5 больше 3.",
+          "placeholder": "console.log(5 > 3);",
+          "hint": "Подсказка: используйте оператор > внутри console.log().",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "true"
+            }
+          ]
+        },
+        {
+          "language": "Python",
+          "title": "Выведите длину слова",
+          "description": "Напишите одну строку Python, которая выводит количество символов в слове code.",
+          "placeholder": "print(len(\"code\"))",
+          "hint": "Подсказка: используйте len() внутри print().",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "4"
+            }
+          ]
+        }
+      ],
+      "hard": [
+        {
+          "language": "JavaScript",
+          "title": "Найдите большее число",
+          "description": "Напишите одну строку JavaScript, которая выводит большее из чисел 4 и 9 с помощью Math.max().",
+          "placeholder": "console.log(Math.max(4, 9));",
+          "hint": "Подсказка: используйте Math.max(4, 9) внутри console.log().",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "9"
+            }
+          ]
+        },
+        {
+          "language": "Python",
+          "title": "Найдите сумму элементов списка",
+          "description": "Напишите одну строку Python, которая выводит сумму чисел 2, 3 и 4 из списка.",
+          "placeholder": "print(sum([2, 3, 4]))",
+          "hint": "Подсказка: используйте sum() и список чисел внутри print().",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "9"
+            }
+          ]
+        },
+        {
+          "language": "C",
+          "title": "Найдите остаток от деления",
+          "description": "Напишите одну строку C, которая выводит остаток от деления 5 на 2. Предполагается, что stdio.h уже подключён.",
+          "placeholder": "printf(\"%d\", 5 % 2);",
+          "hint": "Подсказка: используйте оператор % и printf(\"%d\", выражение);",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "1"
+            }
+          ]
+        },
+        {
+          "language": "JavaScript",
+          "title": "Выведите количество элементов массива",
+          "description": "Напишите одну строку JavaScript, которая выводит количество элементов массива [1, 2, 3].",
+          "placeholder": "console.log([1, 2, 3].length);",
+          "hint": "Подсказка: используйте свойство length у массива внутри console.log().",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "3"
+            }
+          ]
+        },
+        {
+          "language": "C",
+          "title": "Вычислите выражение",
+          "description": "Напишите одну строку C, которая выводит результат выражения 3 * (4 + 1). Предполагается, что stdio.h уже подключён.",
+          "placeholder": "printf(\"%d\", 3 * (4 + 1));",
+          "hint": "Подсказка: используйте printf(\"%d\", выражение);",
+          "testDescription": "Результат выполнения должен совпасть с ожидаемым выводом.",
+          "testCases": [
+            {
+              "expectedOutput": "15"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
