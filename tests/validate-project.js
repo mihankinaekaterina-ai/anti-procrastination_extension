@@ -7,10 +7,16 @@ const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.json"), "u
 const bank = JSON.parse(fs.readFileSync(path.join(root, "task-bank.json"), "utf8"));
 
 assert.strictEqual(manifest.manifest_version, 3, "Должен использоваться Manifest V3");
+const blockedHtml = fs.readFileSync(path.join(root, "blocked.html"), "utf8");
+assert(blockedHtml.indexOf('code-validation.js') < blockedHtml.indexOf('blocked.js'), "code-validation.js должен загружаться до blocked.js");
+assert(fs.existsSync(path.join(root, "code-validation.js")), "Нет модуля проверки ожидаемого вывода");
+
 assert(manifest.permissions.includes("declarativeNetRequestWithHostAccess"));
 assert(manifest.permissions.includes("alarms"));
 assert(manifest.optional_host_permissions.includes("*://*/*"));
 assert(manifest.sandbox.pages.includes("sandbox.html"));
+assert(typeof manifest.content_security_policy?.sandbox === "string", "Для sandbox-страницы должна быть указана content_security_policy.sandbox");
+assert(manifest.content_security_policy.sandbox.includes("sandbox allow-scripts"), "Sandbox CSP должна разрешать выполнение скриптов");
 
 const sections = ["read", "solve", "code"];
 const levels = ["easy", "medium", "hard"];
