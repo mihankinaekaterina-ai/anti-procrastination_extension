@@ -1,7 +1,11 @@
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
-const sandboxSource = fs.readFileSync(path.join(__dirname, "..", "sandbox.js"), "utf8");
+const validation = require("../code-validation.js");
+
+const root = path.resolve(__dirname, "..");
+const sandboxSource = fs.readFileSync(path.join(root, "sandbox.js"), "utf8");
+const bank = JSON.parse(fs.readFileSync(path.join(root, "task-bank.json"), "utf8"));
 const handlers = {};
 const pending = new Map();
 const blobMap = new Map();
@@ -50,24 +54,6 @@ vm.runInNewContext(sandboxSource, {
   clearTimeout
 });
 
-const examples = [
-  ["JavaScript", 'console.log("Привет!")', "Привет!"],
-  ["Python", "print ( 'Привет!' )", "Привет!"],
-  ["C", 'printf("Привет!");', "Привет!"],
-  ["JavaScript", "console.log(2 + 3)", "5"],
-  ["Python", "print(4+1)", "5"],
-  ["JavaScript", "console.log(8*2)", "16"],
-  ["Python", "print(10 - 3)", "7"],
-  ["C", 'printf("%d", 6/2);', "3"],
-  ["JavaScript", "console.log(5>3)", "true"],
-  ["Python", "print(len('code'))", "4"],
-  ["JavaScript", "console.log(Math.max(4,9))", "9"],
-  ["Python", "print(sum([2,3,4]))", "9"],
-  ["C", 'printf("%d",5%2);', "1"],
-  ["JavaScript", "console.log([1,2,3].length)", "3"],
-  ["C", 'printf("%d", 3*(4+1));', "15"]
-];
-
 function runExample(language, code) {
   return new Promise((resolve, reject) => {
     const token = `test-${Date.now()}-${Math.random()}`;
@@ -88,13 +74,36 @@ function runExample(language, code) {
 }
 
 (async () => {
-  for (const [language, code, expected] of examples) {
-    const result = await runExample(language, code);
-    if (!result?.ok || (result.output || []).join("\n") !== expected) {
-      throw new Error(`${language}: ${code}; получено ${JSON.stringify(result)}, ожидалось ${expected}`);
+  let passed = 0;
+  const failures = [];
+  for (const level of ["easy", "medium", "hard"]) {
+    for (const task of bank.code.levels[level]) {
+      const expectedOutputs = validation.getExpectedOutputs(task);
+      if (expectedOutputs.length === 0) {
+        failures.push(`${level}/${task.title}: отсутствует testCases[].expectedOutput`);
+        continue;
+      }
+      const result = await runExample(task.language, task.placeholder);
+      const actual = validation.normalizeOutput((result?.output || []).join("\n"));
+      if (!result?.ok || !validation.matchesExpectedOutput(actual, expectedOutputs)) {
+        failures.push(`${level}/${task.language}/${task.title}: получено ${JSON.stringify(result)}, ожидалось ${JSON.stringify(expectedOutputs)}`);
+        continue;
+      }
+      passed++;
     }
   }
-  console.log(`Sandbox smoke test: ${examples.length}/${examples.length} примеров пройдено.`);
+
+  // Регрессионный тест именно того случая, на который пожаловался пользователь.
+  const cGreeting = bank.code.levels.easy.find((task) => task.language === "C" && /привет/i.test(task.title));
+  if (!cGreeting || !validation.matchesExpectedOutput("Привет!", validation.getExpectedOutputs(cGreeting))) {
+    failures.push("C: printf(\"Привет!\"); должен приниматься при выводе «Привет!»");
+  }
+
+  if (failures.length) {
+    throw new Error(`Проверка кода не пройдена (${passed}/15):\n${failures.join("\n")}`);
+  }
+  console.log(`Code sandbox + expected-output integration: ${passed}/15 заданий пройдены.`);
+  console.log("Регрессионная проверка C printf(\"Привет!\"): пройдена.");
 })().catch((error) => {
   console.error(error);
   process.exitCode = 1;
