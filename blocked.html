@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -10,22 +11,46 @@
   <main class="page-card">
     <div class="clock">⏳</div>
     <p class="overline">ТАЙМЕР ПРОКРАСТИНАЦИИ</p>
+
     <h1>Сначала маленькое дело</h1>
-    <p class="intro">Сайт пока на паузе. Выполните короткое задание — и получите время для отдыха.</p>
+
+    <p class="intro">
+      Сайт пока на паузе. Выполните короткое задание —
+      и получите время для отдыха.
+    </p>
 
     <section class="task-box">
       <span id="taskType" class="task-type">ВАШЕ ЗАДАНИЕ</span>
+
       <h2 id="taskTitle">Загружаем задание...</h2>
+
       <p id="taskDescription" class="task-description"></p>
+
       <div id="taskContent"></div>
+
       <p id="feedback" class="feedback" aria-live="polite"></p>
-      <button id="completeTask" class="primary-button" disabled>Я выполнил(а) задание</button>
+
+      <button id="completeTask" class="primary-button" disabled>
+        Я выполнил(а) задание
+      </button>
     </section>
 
-    <p class="reward-note">После выполнения откроется доступ к сайтам отдыха на выбранное вами время.</p>
-    <iframe id="codeSandbox" src="sandbox.html" sandbox="allow-scripts" title="Изолированная среда выполнения" hidden></iframe>
+    <p class="reward-note">
+      После выполнения откроется доступ к сайтам отдыха
+      на выбранное вами время.
+    </p>
+
+    <iframe
+      id="codeSandbox"
+      src="sandbox.html"
+      sandbox="allow-scripts"
+      title="Изолированная среда выполнения"
+      hidden>
+    </iframe>
   </main>
+
   <script src="code-validation.js"></script>
+  <script src="task-flow.js"></script>
   <script src="blocked.js"></script>
 </body>
 </html>
