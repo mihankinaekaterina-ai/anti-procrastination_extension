@@ -16,7 +16,7 @@
             "Для запуска браузера"
           ],
           "correct": "Для вывода значения в консоль",
-          "readSeconds": 30
+          "readSeconds": 60
         },
         {
           "language": "JavaScript",
@@ -31,7 +31,7 @@
             "Только в HTML-разметке"
           ],
           "correct": "Внутри этого блока кода",
-          "readSeconds": 30
+          "readSeconds": 60
         },
         {
           "language": "Python",
@@ -46,7 +46,7 @@
             "Для удаления файла"
           ],
           "correct": "Для вывода данных",
-          "readSeconds": 30
+          "readSeconds": 60
         },
         {
           "language": "Python",
@@ -61,7 +61,7 @@
             ":="
           ],
           "correct": "=",
-          "readSeconds": 35
+          "readSeconds": 60
         },
         {
           "language": "C",
@@ -76,7 +76,7 @@
             "Изображения"
           ],
           "correct": "Целые числа",
-          "readSeconds": 35
+          "readSeconds": 60
         }
       ],
       "medium": [
@@ -93,7 +93,7 @@
             "Последний индекс — 3"
           ],
           "correct": "Количество элементов — 3",
-          "readSeconds": 35
+          "readSeconds": 60
         },
         {
           "language": "JavaScript",
@@ -108,7 +108,7 @@
             "Создаётся новая вкладка браузера"
           ],
           "correct": "Выполняется код функции",
-          "readSeconds": 35
+          "readSeconds": 60
         },
         {
           "language": "Python",
@@ -123,7 +123,7 @@
             "Только при завершении программы"
           ],
           "correct": "Когда условие истинно",
-          "readSeconds": 40
+          "readSeconds": 60
         },
         {
           "language": "Python",
@@ -138,7 +138,7 @@
             "В отдельный список"
           ],
           "correct": "В конец списка",
-          "readSeconds": 40
+          "readSeconds": 60
         },
         {
           "language": "C",
@@ -153,7 +153,7 @@
             "Пять"
           ],
           "correct": "Три",
-          "readSeconds": 40
+          "readSeconds": 60
         }
       ],
       "hard": [
@@ -170,7 +170,7 @@
             "::"
           ],
           "correct": "=>",
-          "readSeconds": 40
+          "readSeconds": 60
         },
         {
           "language": "JavaScript",
@@ -185,7 +185,7 @@
             "Три"
           ],
           "correct": "Два",
-          "readSeconds": 40
+          "readSeconds": 60
         },
         {
           "language": "Python",
@@ -200,7 +200,7 @@
             "Строку из имён переменных"
           ],
           "correct": "Новый список с удвоенными элементами",
-          "readSeconds": 45
+          "readSeconds": 60
         },
         {
           "language": "Python",
@@ -215,7 +215,7 @@
             "Только как упорядоченные символы строки"
           ],
           "correct": "В виде пар ключ—значение",
-          "readSeconds": 45
+          "readSeconds": 60
         },
         {
           "language": "C",
@@ -230,7 +230,7 @@
             "Только размер экрана"
           ],
           "correct": "Адрес объекта в памяти",
-          "readSeconds": 45
+          "readSeconds": 60
         }
       ]
     }
