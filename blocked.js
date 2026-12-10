@@ -15,6 +15,11 @@ const DIFFICULTY_LABELS = {
 let taskBank = null;
 let selectedType = null;
 let selectedTask = null;
+
+let currentTaskIndex = 0;
+let currentDifficulty = "easy";
+let taskSessionCreatedAt = Date.now();
+
 let currentTabId = null;
 let returnUrl = "https://www.youtube.com/";
 let readReadyAt = 0;
@@ -52,71 +57,192 @@ async function loadTaskBank() {
   return response.json();
 }
 
+async function saveTaskSession() {
+  if (!Number.isInteger(currentTabId)) return;
+
+  await chrome.storage.local.set({
+    [`taskSession_${currentTabId}`]: {
+      type: selectedType,
+      difficulty: currentDifficulty,
+      taskIndex: currentTaskIndex,
+      createdAt: taskSessionCreatedAt,
+      readReadyAt
+    }
+  });
+}
+
+
 async function initialize() {
   taskBank = await loadTaskBank();
+
   const tab = await getCurrentTab();
   currentTabId = tab?.id ?? null;
 
   const data = await chrome.storage.local.get(["settings"]);
   const settings = data.settings || {};
-  const enabled = settings.taskTypes || { read: true, solve: true, code: true };
-  const availableTypes = Object.keys(taskBank).filter((type) => enabled[type]);
-  if (!availableTypes.length) availableTypes.push("read");
-  const difficulty = taskBank.read.levels[settings.difficulty] ? settings.difficulty : "easy";
+
+  const enabled = settings.taskTypes || {
+    read: true,
+    solve: true,
+    code: true
+  };
+
+  const availableTypes = Object.keys(taskBank)
+    .filter((type) => enabled[type]);
+
+  if (!availableTypes.length) {
+    availableTypes.push("read");
+  }
+
+  currentDifficulty = taskBank.read.levels[settings.difficulty]
+    ? settings.difficulty
+    : "easy";
 
   if (Number.isInteger(currentTabId)) {
-    const keys = [`pending_${currentTabId}`, `taskSession_${currentTabId}`];
-    const saved = await chrome.storage.local.get(keys);
-    let pending = saved[keys[0]];
-    // DNR redirect и запись в storage происходят почти одновременно.
-    // Коротко повторяем чтение, чтобы не потерять адрес исходной страницы.
-    for (let attempt = 0; attempt < 12 && typeof pending !== "string"; attempt++) {
-      await new Promise((resolve) => setTimeout(resolve, 100));
-      const retry = await chrome.storage.local.get(keys[0]);
-      pending = retry[keys[0]];
+    const pendingKey = `pending_${currentTabId}`;
+    const sessionKey = `taskSession_${currentTabId}`;
+
+    const saved = await chrome.storage.local.get([
+      pendingKey,
+      sessionKey
+    ]);
+
+    let pending = saved[pendingKey];
+
+    // Повторно проверяем исходный адрес,
+    // если запись ещё не успела завершиться.
+    for (
+      let attempt = 0;
+      attempt < 12 && typeof pending !== "string";
+      attempt++
+    ) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      const retry = await chrome.storage.local.get(pendingKey);
+      pending = retry[pendingKey];
     }
-    if (typeof pending === "string" && /^https?:\/\//i.test(pending)) {
+
+    if (
+      typeof pending === "string" &&
+      /^https?:\/\//i.test(pending)
+    ) {
       returnUrl = pending;
     } else if (/^https?:\/\//i.test(document.referrer)) {
       returnUrl = document.referrer;
     }
 
-    const oldSession = saved[keys[1]];
-    const sessionIsValid = oldSession
-      && availableTypes.includes(oldSession.type)
-      && oldSession.difficulty === difficulty
-      && Number.isInteger(oldSession.taskIndex)
-      && taskBank[oldSession.type]?.levels[difficulty]?.[oldSession.taskIndex]
-      && Date.now() - Number(oldSession.createdAt) < 60 * 60 * 1000;
+    const oldSession = saved[sessionKey];
+    const oldTaskIndex = Number(oldSession?.taskIndex);
+
+    const sessionIsValid =
+      oldSession &&
+      availableTypes.includes(oldSession.type) &&
+      oldSession.difficulty === currentDifficulty &&
+      Number.isInteger(oldTaskIndex) &&
+      taskBank[oldSession.type]?.levels[currentDifficulty]?.[oldTaskIndex] &&
+      Date.now() - Number(oldSession.createdAt) < 60 * 60 * 1000;
 
     if (sessionIsValid) {
       selectedType = oldSession.type;
-      selectedTask = taskBank[selectedType].levels[difficulty][oldSession.taskIndex];
+      currentTaskIndex = oldTaskIndex;
+
+      selectedTask =
+        taskBank[selectedType].levels[currentDifficulty][currentTaskIndex];
+
+      taskSessionCreatedAt =
+        Number(oldSession.createdAt) || Date.now();
+
       readReadyAt = Number(oldSession.readReadyAt) || 0;
-    } else {
-      selectedType = availableTypes[getRandomIndex(availableTypes)];
-      const taskIndex = getRandomIndex(taskBank[selectedType].levels[difficulty]);
-      selectedTask = taskBank[selectedType].levels[difficulty][taskIndex];
-      readReadyAt = selectedType === "read"
-        ? Date.now() + (Number(selectedTask.readSeconds) || 30) * 1000
-        : 0;
-      await chrome.storage.local.set({
-        [`taskSession_${currentTabId}`]: {
-          type: selectedType,
-          difficulty,
-          taskIndex,
-          createdAt: Date.now(),
-          readReadyAt
+
+      // Для старых сессий устанавливаем минимум 60 секунд.
+      if (selectedType === "read") {
+        const storedReadingMs =
+          readReadyAt - taskSessionCreatedAt;
+
+        if (storedReadingMs < 60 * 1000) {
+          taskSessionCreatedAt = Date.now();
+          readReadyAt = taskSessionCreatedAt + 60 * 1000;
+
+          await saveTaskSession();
         }
-      });
+      }
+
+    } else {
+      selectedType =
+        availableTypes[getRandomIndex(availableTypes)];
+
+      const tasks =
+        taskBank[selectedType].levels[currentDifficulty];
+
+      currentTaskIndex = getRandomIndex(tasks);
+      selectedTask = tasks[currentTaskIndex];
+
+      taskSessionCreatedAt = Date.now();
+
+      readReadyAt = selectedType === "read"
+        ? taskSessionCreatedAt +
+          Math.max(60, Number(selectedTask.readSeconds) || 60) * 1000
+        : 0;
+
+      await saveTaskSession();
     }
+
   } else {
-    selectedType = availableTypes[getRandomIndex(availableTypes)];
-    selectedTask = taskBank[selectedType].levels[difficulty][getRandomIndex(taskBank[selectedType].levels[difficulty])];
-    readReadyAt = selectedType === "read" ? Date.now() + (selectedTask.readSeconds || 30) * 1000 : 0;
+    selectedType =
+      availableTypes[getRandomIndex(availableTypes)];
+
+    const tasks =
+      taskBank[selectedType].levels[currentDifficulty];
+
+    currentTaskIndex = getRandomIndex(tasks);
+    selectedTask = tasks[currentTaskIndex];
+
+    taskSessionCreatedAt = Date.now();
+
+    readReadyAt = selectedType === "read"
+      ? taskSessionCreatedAt +
+        Math.max(60, Number(selectedTask.readSeconds) || 60) * 1000
+      : 0;
   }
 
-  renderTask(difficulty);
+  renderTask(currentDifficulty);
+}
+
+async function advanceToNextTask() {
+  const tasks =
+    taskBank[selectedType].levels[currentDifficulty];
+
+  if (!Array.isArray(tasks) || tasks.length === 0) {
+    feedback.textContent =
+      "Не удалось загрузить следующее задание. Обновите страницу.";
+
+    return;
+  }
+
+  // Переходим к следующему заданию того же раздела и уровня.
+  // После последнего задания возвращаемся к первому.
+
+  currentTaskIndex = TaskFlow.getNextTaskIndex(
+    currentTaskIndex,
+    tasks.length
+  );
+
+  selectedTask = tasks[currentTaskIndex];
+
+  taskSessionCreatedAt = Date.now();
+
+  // Для нового задания на чтение запускается новая минута.
+  readReadyAt = selectedType === "read"
+    ? taskSessionCreatedAt +
+      Math.max(60, Number(selectedTask.readSeconds) || 60) * 1000
+    : 0;
+
+  await saveTaskSession();
+
+  renderTask(currentDifficulty);
+
+  feedback.textContent =
+    "Ответ неверный. Появилось следующее задание того же уровня. Продолжайте, пока не ответите правильно.";
 }
 
 function createAnswerOptions(task, disabled = false) {
@@ -151,18 +277,38 @@ function createAnswerOptions(task, disabled = false) {
   taskContent.appendChild(question);
 }
 
+
 function updateReadingTimer() {
   const timer = document.getElementById("readingTimer");
+
   if (!timer) return;
-  const remaining = Math.max(0, Math.ceil((readReadyAt - Date.now()) / 1000));
+
+  const remaining = Math.max(
+    0,
+    Math.ceil((readReadyAt - Date.now()) / 1000)
+  );
+
   if (remaining > 0) {
-    timer.textContent = `Минимальное время чтения: ${remaining} сек.`;
+    timer.textContent =
+      `Минимальное время чтения — 1 минута. Осталось: ${remaining} сек.`;
+
     completeButton.disabled = true;
+
   } else {
-    timer.textContent = "Время чтения прошло. Ответьте на контрольный вопрос.";
+    timer.textContent =
+      "Одна минута чтения прошла. Ответьте на контрольный вопрос.";
+
     completeButton.disabled = false;
-    document.querySelectorAll('input[name="answer"]').forEach((input) => { input.disabled = false; });
-    if (readingInterval) clearInterval(readingInterval);
+
+    document.querySelectorAll('input[name="answer"]')
+      .forEach(input => {
+        input.disabled = false;
+      });
+
+    if (readingInterval) {
+      clearInterval(readingInterval);
+    }
+
     readingInterval = null;
   }
 }
@@ -217,19 +363,19 @@ function renderTask(difficulty) {
   }
 }
 
+
 function isCorrectAnswer() {
-  const answer = document.querySelector('input[name="answer"]:checked');
+  const answer =
+    document.querySelector('input[name="answer"]:checked');
+
   if (!answer) {
-    feedback.textContent = "Выберите один из вариантов ответа.";
-    return false;
+    feedback.textContent =
+      "Выберите один из вариантов ответа.";
+
+    return null;
   }
-  if (answer.value !== selectedTask.correct) {
-    feedback.textContent = selectedType === "read"
-      ? "Пока неверно. Вернитесь к материалу и попробуйте ещё раз."
-      : "Пока неверно. Попробуйте ещё раз.";
-    return false;
-  }
-  return true;
+
+  return answer.value === selectedTask.correct;
 }
 
 async function runCodeInSandbox(language, code) {
@@ -289,50 +435,147 @@ async function checkCodeAnswer() {
   return true;
 }
 
+
 async function completeTask() {
   if (isSubmitting) return;
-  if (selectedType === "read" && Date.now() < readReadyAt) {
+
+  // Проверка времени чтения
+  if (
+    selectedType === "read" &&
+    Date.now() < readReadyAt
+  ) {
     updateReadingTimer();
-    feedback.textContent = "Сначала завершите минимальное время чтения.";
+
+    feedback.textContent =
+      "Сначала завершите минимальное время чтения.";
+
     return;
   }
-  if ((selectedType === "read" || selectedType === "solve") && !isCorrectAnswer()) return;
 
-  if (selectedType === "code") {
-    completeButton.disabled = true;
-    completeButton.textContent = "Выполняем код...";
-    try {
-      if (!(await checkCodeAnswer())) {
+  // Проверка заданий с вариантами ответа
+  if (selectedType === "read" || selectedType === "solve") {
+    const answerIsCorrect = isCorrectAnswer();
+
+    if (answerIsCorrect === null) return;
+
+    if (!answerIsCorrect) {
+      isSubmitting = true;
+      completeButton.disabled = true;
+
+      completeButton.textContent =
+        "Загружаем следующее задание...";
+
+      try {
+        await advanceToNextTask();
+
+      } catch (error) {
+        feedback.textContent =
+          `Не удалось открыть следующее задание: ${error.message}`;
+
         completeButton.disabled = false;
-        completeButton.textContent = "Проверить и получить время отдыха";
-        return;
+
+        completeButton.textContent =
+          "Проверить и получить время отдыха";
+
+      } finally {
+        isSubmitting = false;
       }
-    } catch (error) {
-      feedback.textContent = error.message;
-      completeButton.disabled = false;
-      completeButton.textContent = "Проверить и получить время отдыха";
+
       return;
     }
   }
 
+  // Проверка написанного кода
+  if (selectedType === "code") {
+    const code =
+      document.getElementById("codeAnswer")?.value || "";
+
+    if (!code.trim()) {
+      feedback.textContent =
+        "Введите код, чтобы перейти к проверке.";
+
+      return;
+    }
+
+    isSubmitting = true;
+    completeButton.disabled = true;
+
+    completeButton.textContent = "Выполняем код...";
+
+    try {
+      if (!(await checkCodeAnswer())) {
+        completeButton.textContent =
+          "Загружаем следующее задание...";
+
+        try {
+          await advanceToNextTask();
+
+        } finally {
+          isSubmitting = false;
+        }
+
+        return;
+      }
+
+    } catch (error) {
+      feedback.textContent = error.message;
+
+      completeButton.disabled = false;
+
+      completeButton.textContent =
+        "Проверить и получить время отдыха";
+
+      isSubmitting = false;
+
+      return;
+    }
+  }
+
+  // Если ответ правильный — открываем доступ
   isSubmitting = true;
   completeButton.disabled = true;
+
   completeButton.textContent = "Открываем доступ...";
+
   try {
-    const response = await sendMessage({ type: "complete-task", tabId: currentTabId });
-    if (!response?.ok) throw new Error(response?.error || "Не удалось открыть доступ.");
-    taskTitle.textContent = "Отлично! Задание выполнено 🎉";
-    taskDescription.textContent = `Доступ открыт на ${response.rewardMinutes} минут. Возвращаем вас на исходную страницу…`;
+    const response = await sendMessage({
+      type: "complete-task",
+      tabId: currentTabId
+    });
+
+    if (!response?.ok) {
+      throw new Error(
+        response?.error || "Не удалось открыть доступ."
+      );
+    }
+
+    taskTitle.textContent =
+      "Отлично! Задание выполнено 🎉";
+
+    taskDescription.textContent =
+      `Доступ открыт на ${response.rewardMinutes} минут. Возвращаем вас на исходную страницу…`;
+
     taskContent.replaceChildren();
-    completeButton.textContent = "Переход на исходную страницу…";
+
+    completeButton.textContent =
+      "Переход на исходную страницу…";
+
     completeButton.disabled = true;
     feedback.textContent = "";
-    // Это только короткая пауза для показа сообщения, а не таймер доступа.
-    setTimeout(() => window.location.assign(returnUrl), 700);
+
+    setTimeout(
+      () => window.location.assign(returnUrl),
+      700
+    );
+
   } catch (error) {
     feedback.textContent = error.message;
+
     completeButton.disabled = false;
-    completeButton.textContent = "Попробовать ещё раз";
+
+    completeButton.textContent =
+      "Попробовать ещё раз";
+
     isSubmitting = false;
   }
 }
