@@ -1,7 +1,8 @@
+
 {
   "manifest_version": 3,
   "name": "Таймер прокрастинации",
-  "version": "1.3.3",
+  "version": "1.3.4",
   "description": "Сначала небольшое полезное задание — затем доступ к сайтам для отдыха.",
   "permissions": [
     "storage",
@@ -43,7 +44,8 @@
         "task-bank.json",
         "code-validation.js",
         "sandbox.html",
-        "sandbox.js"
+        "sandbox.js",
+        "task-flow.js"
       ],
       "matches": [
         "<all_urls>"
